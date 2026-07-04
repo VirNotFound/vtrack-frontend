@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VTrack</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+
+<body>
+    <header class="mobile-header">
+        <div class="mobile-title">
+            <h2>VTrack</h2>
+            <p>Admin Dashboard</p>
+        </div>
+        <button id="menuBtn" class="menu-btn">☰</button>
+    </header>
+
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+    <nav id="mobileDrawer" class="mobile-drawer">
+        <div class="drawer-head">
+            <button id="closeDrawerBtn" class="drawer-close">×</button>
+            <div>
+                <strong id="drawerAdminName">Admin</strong>
+                <span id="drawerAdminStatus">Protected access</span>
+            </div>
+
+        </div>
+
+        <button id="drawerUsersBtn" class="drawer-link">Users</button>
+        <button id="drawerAuditBtn" class="drawer-link">Audit Logs</button>
+        <button id="drawerRefreshBtn" class="drawer-link">Refresh</button>
+        <button id="drawerLogoutBtn" class="drawer-link danger">Logout</button>
+    </nav>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">V</div>
+                <div>
+                    <h1>VTrack</h1>
+                    <p>Admin Dashboard</p>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <span class="eyebrow">Logged in as</span>
+                <strong id="adminName">Admin</strong>
+                <span id="adminStatus">Protected access</span>
+            </div>
+
+            <nav class="nav">
+                <button class="nav-item active" data-tab="usersTab">Users</button>
+                <button class="nav-item" data-tab="auditTab">Audit Logs</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="refreshBtn" class="ghost-btn">Refresh</button>
+                <button id="logoutBtn" class="danger-btn">Logout</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <h2>Administration Console</h2>
+                    <p>Manage users, roles, passwords, and audit events.</p>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-label">Total Users</span>
+                    <strong id="statUsers">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Admins</span>
+                    <strong id="statAdmins">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Normal Users</span>
+                    <strong id="statNormalUsers">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Audit Events</span>
+                    <strong id="statAuditLogs">0</strong>
+                </article>
+            </section>
+
+            <section id="usersTab" class="panel active">
+                <div class="panel-header">
+                    <div>
+                        <h3>Users</h3>
+                        <p>View, promote, reset passwords, and delete accounts.</p>
+                    </div>
+                    <div class="topbar-actions users-toolbar">
+                        <div class="search-wrap">
+                            <input id="searchInput" type="search" placeholder="Search username or email">
+                        </div>
+                        <button id="searchBtn" class="primary-btn">Search</button>
+                    </div>
+                    <div class="panel-actions">
+                        <div class="custom-select" id="roleEditor">
+
+                            <button type="button" class="custom-select-trigger">
+
+                                <span class="custom-select-value">
+
+                                    All Users
+
+                                </span>
+
+                                <span class="custom-select-arrow">
+
+                                    ▼
+
+                                </span>
+
+                            </button>
+
+                            <div class="custom-select-menu">
+
+                                <div class="custom-select-option selected" data-value="">
+                                    All Users
+                                </div>
+
+                                <div class="custom-select-option" data-value="USER">
+
+                                    USER
+
+                                </div>
+
+                                <div class="custom-select-option" data-value="ADMIN">
+
+                                    ADMIN
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <button id="loadUsersBtn" class="secondary-btn">Load Users</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTbody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="auditTab" class="panel hidden">
+                <div class="panel-header">
+                    <div>
+                        <h3>Audit Logs</h3>
+                        <p>Track sensitive actions performed by users and admins.</p>
+                    </div>
+                    <div class="panel-actions">
+                        <input id="auditSearchInput" type="search" class="search-input"
+                            placeholder="Search user, action, details">
+
+                        <div class="custom-select" id="auditActionFilter">
+
+                            <button type="button" class="custom-select-trigger">
+
+                                <span class="custom-select-value">
+
+                                    All Actions
+
+                                </span>
+
+                                <span class="custom-select-arrow">
+
+                                    ▼
+
+                                </span>
+
+                            </button>
+
+                            <div class="custom-select-menu"></div>
+
+                        </div>
+
+                        <button id="loadAuditBtn" class="secondary-btn">Load Logs</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTbody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Loading audit logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Action</h3>
+                <button id="closeModalBtn" class="modal-close">×</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+            <div class="modal-footer">
+                <button id="cancelModalBtn" class="secondary-btn">Cancel</button>
+                <button id="confirmModalBtn" class="primary-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden">
+        <span id="toastMessage"></span>
+        <button id="toastClose" class="toast-close">×</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/components/custom-select.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+
+</html>

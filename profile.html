@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        My Profile
+    </title>
+
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="css/profile.css">
+
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+
+                <div class="avatar">
+
+                    👤
+
+                </div>
+
+                <h1>
+                    My Profile
+                </h1>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>
+                    Username
+                </span>
+
+                <strong id="username">
+
+                    Loading...
+
+                </strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>
+                    Email
+                </span>
+
+                <strong id="email">
+
+                    Loading...
+
+                </strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>
+                    Account Status
+                </span>
+
+                <strong id="status">
+
+                    Active
+
+                </strong>
+
+            </div>
+
+            <div class="profile-row">
+
+                <span>
+                    Created On
+                </span>
+
+                <strong id="createdDate">
+
+                    --
+
+                </strong>
+
+            </div>
+
+            <div class="button-group">
+
+                <button id="changePasswordBtn" class="btn btn-primary">
+
+                    Change Password
+
+                </button>
+
+                <button id="deleteAccountBtn" class="btn btn-danger">
+
+                    Delete Account
+
+                </button>
+
+            </div>
+
+            <a href="index.html" class="back-link">
+
+                ← Back To Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="confirmModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <h3>
+                Delete Account?
+            </h3>
+
+            <p>
+                This action cannot be undone.
+            </p>
+
+            <div class="modal-actions">
+
+                <button id="cancelDelete" class="btn btn-secondary">
+
+                    Cancel
+
+                </button>
+
+                <button id="confirmDelete" class="btn btn-danger">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast hidden">
+
+        <span id="toastMessage"></span>
+
+        <button id="toastClose">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>
